@@ -1,0 +1,35 @@
+import os
+
+from dotenv import load_dotenv
+
+load_dotenv()
+
+DISCORD_TOKEN: str = os.getenv("DISCORD_TOKEN", "")
+
+# Economy settings
+DAILY_MIN_REWARD: int = 10
+DAILY_MAX_REWARD: int = 50
+DAILY_STREAK_BONUS: int = 5
+MAX_DAILY_STREAK_BONUS: int = 50
+
+VOICE_COINS_PER_MINUTE: int = 1
+VOICE_AFK_CHECK: bool = True
+
+TRANSFER_COOLDOWN_SECONDS: int = 60
+TRANSFER_MAX_AMOUNT: int = 100_000
+
+DUEL_MIN_BET: int = 10
+DUEL_MAX_BET: int = 50_000
+DUEL_TIMEOUT_SECONDS: int = 60
+
+CASINO_MIN_BET: int = 10
+CASINO_MAX_BET: int = 100_000
+
+MINES_MIN_BET: int = 10
+MINES_MAX_BET: int = 50_000
+MINES_GRID_SIZE: int = 5
+MINES_COUNT: int = 5
+
+ROLE_CREATE_COST: int = 10_000
+
+STARTING_BALANCE: int = 100
