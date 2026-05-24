@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NeonCasino — Онлайн Казино</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎰</text></svg>">
+</head>
+<body>
+  <!-- Navbar -->
+  <nav class="navbar">
+    <a class="navbar-brand" onclick="navigate('home')">
+      🎰 <span>NeonCasino</span>
+    </a>
+    <div class="nav-links">
+      <a class="nav-link active" onclick="navigate('home')" data-page="home">Главная</a>
+      <a class="nav-link" onclick="navigate('slots')" data-page="slots">🎰 Слоты</a>
+      <a class="nav-link" onclick="navigate('roulette')" data-page="roulette">🎡 Рулетка</a>
+      <a class="nav-link" onclick="navigate('history')" data-page="history">📊 История</a>
+    </div>
+    <div class="nav-user">
+      <div class="balance-display" id="balance-display" style="display:none">
+        💰 <span id="user-balance">0</span> ₽
+      </div>
+      <span id="username-display" style="display:none; color: var(--text-secondary); font-weight: 600;"></span>
+      <button class="btn btn-primary" id="btn-login" onclick="showAuth('login')">Войти</button>
+      <button class="btn btn-secondary" id="btn-register" onclick="showAuth('register')">Регистрация</button>
+      <button class="btn btn-danger" id="btn-logout" style="display:none" onclick="logout()">Выйти</button>
+    </div>
+  </nav>
+
+  <!-- Auth Overlays -->
+  <div class="auth-overlay" id="login-overlay">
+    <div class="auth-card fade-in">
+      <button class="auth-close" onclick="hideAuth()">&times;</button>
+      <h2>🔐 Вход в аккаунт</h2>
+      <div class="auth-error" id="login-error"></div>
+      <form id="login-form" onsubmit="handleLogin(event)">
+        <div class="form-group">
+          <label>Имя пользователя</label>
+          <input type="text" id="login-username" required autocomplete="username">
+        </div>
+        <div class="form-group">
+          <label>Пароль</label>
+          <input type="password" id="login-password" required autocomplete="current-password">
+        </div>
+        <button type="submit" class="btn btn-primary btn-lg">Войти</button>
+      </form>
+      <div class="auth-switch">
+        Нет аккаунта? <a onclick="showAuth('register')">Зарегистрироваться</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="auth-overlay" id="register-overlay">
+    <div class="auth-card fade-in">
+      <button class="auth-close" onclick="hideAuth()">&times;</button>
+      <h2>🎰 Регистрация</h2>
+      <div class="auth-error" id="register-error"></div>
+      <form id="register-form" onsubmit="handleRegister(event)">
+        <div class="form-group">
+          <label>Имя пользователя</label>
+          <input type="text" id="register-username" required minlength="3" autocomplete="username">
+        </div>
+        <div class="form-group">
+          <label>Email</label>
+          <input type="email" id="register-email" required autocomplete="email">
+        </div>
+        <div class="form-group">
+          <label>Пароль</label>
+          <input type="password" id="register-password" required minlength="6" autocomplete="new-password">
+        </div>
+        <button type="submit" class="btn btn-primary btn-lg">Зарегистрироваться</button>
+      </form>
+      <div class="auth-switch">
+        Уже есть аккаунт? <a onclick="showAuth('login')">Войти</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <!-- HOME PAGE -->
+  <div class="page active" id="page-home">
+    <div class="hero">
+      <h1>🎰 NeonCasino</h1>
+      <p>Добро пожаловать в лучшее онлайн-казино! Играйте в слоты и рулетку, выигрывайте и наслаждайтесь процессом.</p>
+      <button class="btn btn-primary btn-lg" onclick="navigate('slots')" id="hero-play-btn">Начать играть</button>
+    </div>
+
+    <div class="games-section">
+      <h2>🎮 Наши Игры</h2>
+      <div class="games-grid">
+        <div class="game-card" onclick="navigate('slots')">
+          <div class="game-card-image">🎰</div>
+          <div class="game-card-body">
+            <h3>Слоты</h3>
+            <p>Классический игровой автомат с 8 символами. Три одинаковых — и джекпот ваш!</p>
+            <button class="btn btn-primary">Играть</button>
+          </div>
+        </div>
+        <div class="game-card" onclick="navigate('roulette')">
+          <div class="game-card-image">🎡</div>
+          <div class="game-card-body">
+            <h3>Рулетка</h3>
+            <p>Европейская рулетка с числами от 0 до 36. Ставьте на цвет, число или группу!</p>
+            <button class="btn btn-primary">Играть</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLOTS PAGE -->
+  <div class="page" id="page-slots">
+    <div class="slot-machine">
+      <h2>🎰 Игровые Автоматы</h2>
+
+      <div class="slot-reels" id="slot-reels">
+        <div class="slot-reel">
+          <div class="slot-cell" id="s00">🍒</div>
+          <div class="slot-cell highlight" id="s01">⭐</div>
+          <div class="slot-cell" id="s02">🍋</div>
+        </div>
+        <div class="slot-reel">
+          <div class="slot-cell" id="s10">🔔</div>
+          <div class="slot-cell highlight" id="s11">💎</div>
+          <div class="slot-cell" id="s12">🍇</div>
+        </div>
+        <div class="slot-reel">
+          <div class="slot-cell" id="s20">7️⃣</div>
+          <div class="slot-cell highlight" id="s21">🍊</div>
+          <div class="slot-cell" id="s22">🔔</div>
+        </div>
+      </div>
+
+      <div class="quick-bets">
+        <button class="quick-bet-btn" onclick="setSlotBet(100)">100 ₽</button>
+        <button class="quick-bet-btn" onclick="setSlotBet(500)">500 ₽</button>
+        <button class="quick-bet-btn" onclick="setSlotBet(1000)">1 000 ₽</button>
+        <button class="quick-bet-btn" onclick="setSlotBet(5000)">5 000 ₽</button>
+      </div>
+
+      <div class="slot-controls">
+        <div class="bet-input-group">
+          <label>Ставка:</label>
+          <input type="number" class="bet-input" id="slot-bet" value="100" min="10" step="10">
+          <span style="color: var(--text-secondary)">₽</span>
+        </div>
+        <button class="btn-spin" id="btn-spin" onclick="playSlotsGame()">КРУТИТЬ</button>
+      </div>
+
+      <div class="slot-result" id="slot-result"></div>
+    </div>
+
+    <div class="paytable">
+      <h3>💰 Таблица выплат (x3 одинаковых)</h3>
+      <div class="paytable-grid">
+        <div class="paytable-item"><span>🍒</span> <span>x2</span></div>
+        <div class="paytable-item"><span>🍋</span> <span>x3</span></div>
+        <div class="paytable-item"><span>🍊</span> <span>x4</span></div>
+        <div class="paytable-item"><span>🍇</span> <span>x5</span></div>
+        <div class="paytable-item"><span>🔔</span> <span>x8</span></div>
+        <div class="paytable-item"><span>⭐</span> <span>x10</span></div>
+        <div class="paytable-item"><span>💎</span> <span>x15</span></div>
+        <div class="paytable-item"><span>7️⃣</span> <span>x25</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ROULETTE PAGE -->
+  <div class="page" id="page-roulette">
+    <div class="roulette-game">
+      <div class="roulette-result-display">
+        <h2 style="color: var(--accent); margin-bottom: 1rem;">🎡 Рулетка</h2>
+        <div class="roulette-number green-num" id="roulette-number">?</div>
+        <div class="roulette-result-msg" id="roulette-result"></div>
+      </div>
+
+      <div class="roulette-betting">
+        <h3>Выберите тип ставки</h3>
+
+        <div class="bet-type-tabs">
+          <button class="bet-type-tab active" onclick="switchBetType('color')">Цвет</button>
+          <button class="bet-type-tab" onclick="switchBetType('number')">Число</button>
+          <button class="bet-type-tab" onclick="switchBetType('even_odd')">Чёт/Нечёт</button>
+          <button class="bet-type-tab" onclick="switchBetType('half')">Половина</button>
+          <button class="bet-type-tab" onclick="switchBetType('dozen')">Дюжина</button>
+        </div>
+
+        <div class="bet-options" id="bet-options">
+          <!-- Populated by JS -->
+        </div>
+
+        <div class="quick-bets" style="margin-bottom: 1rem;">
+          <button class="quick-bet-btn" onclick="setRouletteBet(100)">100 ₽</button>
+          <button class="quick-bet-btn" onclick="setRouletteBet(500)">500 ₽</button>
+          <button class="quick-bet-btn" onclick="setRouletteBet(1000)">1 000 ₽</button>
+          <button class="quick-bet-btn" onclick="setRouletteBet(5000)">5 000 ₽</button>
+        </div>
+
+        <div class="roulette-controls">
+          <div class="bet-input-group">
+            <label>Ставка:</label>
+            <input type="number" class="bet-input" id="roulette-bet" value="100" min="10" step="10">
+            <span style="color: var(--text-secondary)">₽</span>
+          </div>
+          <button class="btn-spin" id="btn-roulette-spin" onclick="playRouletteGame()">КРУТИТЬ</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- HISTORY PAGE -->
+  <div class="page" id="page-history">
+    <h2 style="color: var(--accent); margin-bottom: 1.5rem; text-align: center;">📊 История игр</h2>
+    <div id="history-content">
+      <table class="history-table">
+        <thead>
+          <tr>
+            <th>Игра</th>
+            <th>Ставка</th>
+            <th>Выигрыш</th>
+            <th>Дата</th>
+          </tr>
+        </thead>
+        <tbody id="history-tbody">
+          <tr><td colspan="4" style="text-align: center; color: var(--text-secondary); padding: 2rem;">Войдите, чтобы увидеть историю</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <script src="/js/app.js"></script>
+</body>
+</html>

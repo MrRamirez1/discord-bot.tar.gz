@@ -1,15 +1,2 @@
-__pycache__/
-*.pyc
-*.pyo
+node_modules/
 .env
-*.db
-*.sqlite
-*.sqlite3
-.venv/
-venv/
-env/
-.idea/
-.vscode/
-*.egg-info/
-dist/
-build/
